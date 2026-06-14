@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIKTOK SEM</title>
+    <style>
+        body, html { height: 100%; margin: 0; background: #080a10; color: white; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
+        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        .glass-container { position: relative; z-index: 10; background: rgba(20, 20, 20, 0.85); border-radius: 20px; padding: 2.5rem; width: 90%; max-width: 350px; text-align: center; border: 1px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.5); transition: 0.5s; }
+        
+        /* Efek RGB Text */
+        .rgb-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hue 3s infinite linear;
+            margin-bottom: 10px;
+        }
+
+        @keyframes hue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+
+        .desc { font-size: 0.85rem; color: #aaa; margin-bottom: 1.5rem; line-height: 1.4; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #444; background: #111; color: white; box-sizing: border-box; }
+        
+        /* Tombol RGB */
+        button { width: 100%; padding: 12px; border-radius: 10px; border: none; cursor: pointer; color: white; font-weight: bold; background: linear-gradient(90deg, #ff0000, #0000ff); background-size: 200%; animation: animateBg 5s infinite; margin-top: 10px; }
+        @keyframes animateBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .hidden-page { display: none; }
+        #msg, #status { margin-top: 15px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="login-page" class="glass-container">
+        <h2 class="rgb-text">DIKTOK SEM</h2>
+        <p class="desc">Masukkan user & pw maka Anda bisa mengunduh video TikTok secara gratis!</p>
+        <input type="text" id="vip-user" placeholder="Username">
+        <input type="password" id="vip-pass" placeholder="Password">
+        <button onclick="cekLogin()">LOGIN</button>
+        <p id="msg"></p>
+    </div>
+
+    <div id="dl-page" class="glass-container hidden-page">
+        <h2 class="rgb-text">DIKTOK SEM</h2>
+        <input type="text" id="link" placeholder="Paste link tiktok di sini...">
+        <button onclick="downloadVideo()">DOWNLOAD</button>
+        <div id="status"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {"particles":{"number":{"value":50},"color":{"value":"#ffffff"},"shape":{"type":"circle"},"opacity":{"value":0.3},"size":{"value":2},"move":{"enable":true,"speed":1}}});
+
+        const USER_VIP = "VIP"; 
+        const PASS_VIP = "123";
+
+        function cekLogin() {
+            if(document.getElementById('vip-user').value === USER_VIP && document.getElementById('vip-pass').value === PASS_VIP) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dl-page').style.display = 'block';
+            } else {
+                document.getElementById('msg').innerText = "User/Pw Salah!";
+            }
+        }
+
+        async function downloadVideo() {
+            const link = document.getElementById('link').value.trim();
+            const status = document.getElementById('status');
+            if(!link.includes('tiktok.com')) { status.innerText = "Link tidak valid."; return; }
+            status.innerText = "Memproses...";
+            try {
+                const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(link)}`);
+                const data = await res.json();
+                if(data.code === 0) { window.open(data.data.play, '_blank'); status.innerText = "Sukses!"; }
+                else { status.innerText = "Gagal."; }
+            } catch(e) { status.innerText = "Server Error."; }
+        }
+    </script>
+</body>
+</html>
